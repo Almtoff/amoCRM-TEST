@@ -25,12 +25,17 @@ io.on('connection', (socket) => {
   socket.emit('update_players', players);
 
   socket.on('join_game', (data) => {
-    if (gameInProgress) return socket.emit('error', 'O\'yin boshlangan!');
+    if (gameInProgress) {
+      socket.emit('error', 'O\'yin allaqachon boshlangan!');
+      return;
+    }
     players.push({ id: socket.id, name: data.name, score: 0, answered: false });
+    console.log(`👤 ${data.name} kirdi. Jami o'yinchilar: ${players.length}`);
     io.emit('update_players', players); 
   });
 
   socket.on('start_game', () => {
+    console.log('🚀 O\'YIN BOSHLANDI!');
     gameInProgress = true;
     currentQuestionIndex = 0;
     sendQuestion(); 
@@ -42,6 +47,7 @@ io.on('connection', (socket) => {
       gameInProgress = false;
       return;
     }
+    
     players.forEach(p => p.answered = false);
     const q = questions[currentQuestionIndex];
     io.emit('new_question', { id: q.id, question: q.question, options: q.options });
@@ -49,13 +55,22 @@ io.on('connection', (socket) => {
 
   socket.on('submit_answer', (answerIndex) => {
     const player = players.find(p => p.id === socket.id);
+    
     if (player && !player.answered) {
       player.answered = true;
-      if (answerIndex === questions[currentQuestionIndex].correctAnswer) {
+      const correctIndex = questions[currentQuestionIndex].correctAnswer;
+      
+      if (answerIndex === correctIndex) {
         player.score += questions[currentQuestionIndex].points;
       }
-      if (players.every(p => p.answered)) {
+
+      console.log(`👤 ${player.name} javob berdi. Ball: ${player.score}`);
+
+      const allAnswered = players.every(p => p.answered);
+      if (allAnswered) {
+        console.log("🏆 Hamma javob berdi, reyting ko'rsatilyapti...");
         io.emit('question_result', getLeaderboard());
+        
         setTimeout(() => {
           currentQuestionIndex++;
           sendQuestion();
@@ -74,7 +89,7 @@ function getLeaderboard() {
   return [...players].sort((a, b) => b.score - a.score);
 }
 
-const PORT = process.env.PORT || 3001;
+const PORT = process.env.PORT || 10000;
 server.listen(PORT, () => {
-  console.log(`Server ${PORT}-portda ishga tushdi!`);
+  console.log(`Server ${PORT}-portda ishga tushdi! WebSocket to'liq tayyor! 🚀`);
 });
