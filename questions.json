@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "question": "CRM nima degani?",
+    "options": ["Customer Relationship Management", "Client Relevant Management", "Company Rating Management", "Customer Rating Management"],
+    "correctAnswer": 0,
+    "points": 1000
+  },
+  {
+    "id": 2,
+    "question": "CRM tizimlari ro’yxatini ko’rsating:",
+    "options": ["qog’oz, jurnal va daftarlar", "Excel va Google-sheets", "amoCRM kabi web dasturlar", "hamma javob to’g’ri"],
+    "correctAnswer": 3,
+    "points": 1000
+  },
+  {
+    "id": 3,
+    "question": "Klassik sotuvning qadamlarini ko’rsating:",
+    "options": ["Kontakt o’rnatish ⇒ ehtiyojni aniqlash ⇒ ma’lumot berish ⇒ e’tirozni yechish ⇒ sotuvni yopish", "Kontakt o’rnatish ⇒ ehtiyojni aniqlash ⇒ muammoni yechish ⇒ ma’lumot berish ⇒ sotuvni yopish", "Kontakt o’rnatish ⇒ e’tirozni yechish ⇒ ehtiyojni aniqlash ⇒ ma’lumot berish ⇒ sotuvni yopish", "Kontakt o’rnatish ⇒ ma’lumot berish ⇒ ehtijoyni aniqlash ⇒ e’tirozni yechish ⇒ sotuvni yopish"],
+    "correctAnswer": 0,
+    "points": 1000
+  },
+  {
+    "id": 4,
+    "question": "Rabochiy stol bo'limining asosiy vazifasi?",
+    "options": ["Profil sozlamalarini o'zgartirish", "Istalgan hisobotni o’chirib tashlash", "Sozlangan vidjetlar orqali natijalarni qisqacha ko'rib turish", "Kelishuv maydonlari sozlamalarini o'zgartirish"],
+    "correctAnswer": 2,
+    "points": 1000
+  },
+  {
+    "id": 5,
+    "question": "Sdelki bo'limi qanaqa bo'lim?",
+    "options": ["Asosiy zadachalar joylashgan bo'lim", "Kelishiv maydonlari, kontaktlar va kompaniyalar joylashgan bo'lim", "Asosiy statistikalar ko'rib boriladigan bo'lim", "Asosiy sotuv jarayoni olib boriladigan bo'lim"],
+    "correctAnswer": 3,
+    "points": 1000
+  },
+  {
+    "id": 6,
+    "question": "Sotuv voronkasi nima?",
+    "options": ["Sotuvchi va mijoz oʻrtasidagi munosabat almashuvi", "A nuqtadan B nuqtagacha bo'lgan bosqichlar yig'indisi", "Mahsulotni mIjozning pul daromadlariga ayirboshlash", "Sotuvchi va mijoz oʻrtasidagi qiymat almashuvi"],
+    "correctAnswer": 1,
+    "points": 1000
+  },
+  {
+    "id": 7,
+    "question": "Sotuv mijoz tomonga yopilsa oxirgi etap qaysi bo'ladi?",
+    "options": ["Yangi lid", "Won (muvaffaqiyatli)", "Lost (otkaz)", "Qayta aloqa"],
+    "correctAnswer": 1,
+    "points": 1000
+  },
+  {
+    "id": 8,
+    "question": "CRMning asosiy tarkibiy qismlari qaysilar?",
+    "options": ["Sdelka, lid, zadacha", "Zapis, sdelka, kartochka", "Sdelka, kontakt, kompaniya", "Kontakt, lid, analitika"],
+    "correctAnswer": 2,
+    "points": 1000
+  },
+  {
+    "id": 9,
+    "question": "CRMda bitta mijozda telefon raqamlarini saqlash bo’yicha nechta cheklov bor?",
+    "options": ["Faqat 1 ta raqam", "1-3 tagacha raqamlar", "1-5 tagacha raqamlar", "Cheklanmagan"],
+    "correctAnswer": 3,
+    "points": 1000
+  },
+  {
+    "id": 10,
+    "question": "Zadachaning necha xil turi bor?",
+    "options": ["2", "3", "4", "5"],
+    "correctAnswer": 1,
+    "points": 1000
+  }
+]

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <title>WoW Test</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap" rel="stylesheet">
+    <style>
+        body { margin: 0; background-color: #46178f; font-family: 'Montserrat', sans-serif; color: white; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; }
+        .logo { font-size: 40px; margin-bottom: 20px; }
+        .container { text-align: center; width: 90%; max-width: 600px; }
+        
+        /* Ekranlar */
+        #loginScreen, #lobbyScreen, #questionScreen, #leaderboardScreen { display: none; }
+        #loginScreen { display: block; background: white; padding: 30px; border-radius: 8px; }
+        input { padding: 15px; font-size: 16px; width: 90%; margin-bottom: 10px; border: 2px solid #ccc; border-radius: 4px; text-align: center; font-weight: bold;}
+        button.btn-login { padding: 15px; width: 100%; font-size: 16px; font-weight: bold; background: #333; color: white; border: none; border-radius: 4px; cursor: pointer;}
+        
+        /* Savollar qismi */
+        .question-text { font-size: 28px; margin-bottom: 30px; }
+        .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .option { padding: 30px; font-size: 20px; border-radius: 5px; cursor: pointer; border: none; color: white; font-weight: bold; transition: transform 0.1s;}
+        .option:active { transform: scale(0.95); }
+        .color-0 { background-color: #e21b3c; } .color-1 { background-color: #1368ce; }
+        .color-2 { background-color: #d89e00; } .color-3 { background-color: #26890c; }
+        
+        /* Reyting jadvali */
+        .leaderboard-list { text-align: left; background: white; color: black; padding: 20px; border-radius: 8px; font-size: 20px; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- 1. Login Ekran -->
+        <div id="loginScreen">
+            <h1 style="color: #46178f; margin-top:0;">WoW Test!</h1>
+            <input type="text" id="playerName" placeholder="Ismingizni kiriting" autocomplete="off">
+            <button class="btn-login" onclick="joinGame()">O'yinga kirish</button>
+        </div>
+
+        <!-- 2. Kutish Zali -->
+        <div id="lobbyScreen">
+            <div class="logo">WoW Test!</div>
+            <h2 id="welcomeText"></h2>
+            <p>Admin o'yinni boshlashini kuting...</p>
+        </div>
+
+        <!-- 3. Savol Ekrani -->
+        <div id="questionScreen">
+            <div class="question-text" id="questionText">Savol matni...</div>
+            <div class="options-grid" id="optionsGrid">
+                <!-- Variantlar JavaScript orqali shu yerga tushadi -->
+            </div>
+        </div>
+
+        <!-- 4. Reyting Ekrani -->
+        <div id="leaderboardScreen">
+            <h2>🏆 Oradagi Reyting</h2>
+            <div class="leaderboard-list" id="leaderboardList"></div>
+            <p style="margin-top:20px;">Keyingi savol yuklanmoqda...</p>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        const socket = io();
+        
+        // Ekranlarni boshqarish
+        const showScreen = (screenId) => {
+            ['loginScreen', 'lobbyScreen', 'questionScreen', 'leaderboardScreen'].forEach(id => {
+                document.getElementById(id).style.display = (id === screenId) ? 'block' : 'none';
+            });
+        }
+
+        // O'yinga kirish
+        function joinGame() {
+            const name = document.getElementById('playerName').value;
+            if(!name.trim()) return alert("Ism kiritilmadi!");
+            socket.emit('join_game', { name: name });
+            document.getElementById('welcomeText').innerText = `Xush kelibsiz, ${name}!`;
+            showScreen('lobbyScreen');
+        }
+
+        // Yangi savol kelganda
+        socket.on('new_question', (data) => {
+            showScreen('questionScreen');
+            document.getElementById('questionText').innerText = data.question;
+            const grid = document.getElementById('optionsGrid');
+            grid.innerHTML = '';
+            
+            // 4 ta variantni chizish
+            data.options.forEach((opt, index) => {
+                const btn = document.createElement('button');
+                btn.className = `option color-${index}`;
+                btn.innerText = opt;
+                btn.onclick = () => submitAnswer(index);
+                grid.appendChild(btn);
+            });
+        });
+
+        // Javobni jo'natish
+        function submitAnswer(index) {
+            socket.emit('submit_answer', index);
+            document.getElementById('questionScreen').innerHTML = "<h2>Javob qabul qilindi! Boshqalarni kuting... ⏳</h2>";
+        }
+
+        // Barcha javob bergach reyting chiqishi
+        socket.on('question_result', (leaderboard) => {
+            showScreen('leaderboardScreen');
+            const list = document.getElementById('leaderboardList');
+            list.innerHTML = '';
+            leaderboard.forEach((p, i) => {
+                list.innerHTML += `<div><b>${i+1}. ${p.name}</b> - ${p.score} ball</div><hr>`;
+            });
+        });
+
+        // O'yin tugaganda
+        socket.on('game_over', (leaderboard) => {
+            showScreen('leaderboardScreen');
+            document.querySelector('#leaderboardScreen h2').innerText = "🏁 O'YIN TUGADI! YAKUNIY NATIJALAR";
+            document.querySelector('#leaderboardScreen p').innerText = "Sotuv bo'limi, ajoyib ishtirok uchun rahmat!";
+        });
+    </script>
+</body>
+</html>
